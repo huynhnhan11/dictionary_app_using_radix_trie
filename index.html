@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ứng dụng Từ điển tiếng Anh - Radix Trie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="title">ỨNG DỤNG TỪ ĐIỂN TIẾNG ANH SỬ DỤNG RADIX-TRIE</div>
+
+    <div class="layout">
+      <div class="card left-panel">
+        <h2>Nhập thông tin</h2>
+
+        <label for="wordInput">Từ tiếng Anh</label>
+        <input id="wordInput" type="text" placeholder="Ví dụ: car" />
+
+        <label for="meaningInput">Nghĩa tiếng Việt</label>
+        <input id="meaningInput" type="text" placeholder="Ví dụ: xe hơi" />
+
+        <div class="button-grid">
+          <button class="btn-add" onclick="addWord()">Thêm</button>
+          <button class="btn-delete" onclick="deleteWord()">Xóa</button>
+          <button class="btn-search" onclick="searchWord()">Tìm</button>
+          <button class="btn-clear" onclick="clearInputs()">Làm mới</button>
+        </div>
+
+        <button class="btn-sample" onclick="loadSampleData()">Thêm dữ liệu mẫu</button>
+
+        <div class="result-box" id="resultBox">Kết quả thao tác sẽ hiển thị ở đây.</div>
+      </div>
+
+      <div class="right-grid">
+        <div class="card">
+          <div class="toolbar">
+            <h2>Danh sách từ trong từ điển</h2>
+            <div class="counter" id="wordCount">Tổng số từ: 0</div>
+          </div>
+          <div id="tableContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2>Sơ đồ Radix-Trie</h2>
+          <pre id="treeOutput">(Radix-Trie rỗng)</pre>
+        </div>
+
+        <div class="card">
+          <h2>Quá trình xử lý</h2>
+          <pre id="traceOutput">Chưa có thao tác nào.</pre>
+        </div>
+
+        <div class="card">
+          <h2>Lịch sử thao tác</h2>
+          <div id="historyContainer">
+            <div class="empty">Chưa có thao tác nào.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
